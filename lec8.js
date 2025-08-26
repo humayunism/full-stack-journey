@@ -50,3 +50,38 @@ function testFunction() {
 }
 const fn = testFunction;
 console.log(fn);
+fn();
+
+const arr = [fn, testFunction]; 
+const obj = {
+    fn: testFunction
+}
+obj.fn();
+
+function fnArgument(fn) {
+    return fn();
+}
+fnArgument(testFunction);
+
+// function construction using Function constructor
+function strToObj(str) {
+    let obj = {};
+    for (let s of str) {
+        obj[s] = s;
+    }
+    return obj;
+}
+console.log(strToObj('I am Humayun Kabir'));
+// now let build the same function using Function constructor
+
+const strToObjFn = new Function(
+    'str',
+    `let obj = {};
+    for (let s of str) {
+        if (s !== " ") {
+            obj[s] = s;
+        }
+    }
+    return obj;`
+);
+console.log(strToObjFn('I am Humayun Kabir'));
